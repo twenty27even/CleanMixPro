@@ -1,0 +1,62 @@
+CLEANMIX PRO - Stage 2: Dynamics & stereo tests
+
+[PASS] T1c With every band off the module is bit-exact (crossover skipped, no phase shift)
+       max difference 0
+[PASS] T1a 3-band LR4 crossover sums to a flat magnitude (13 frequencies, 25 Hz - 20 kHz)
+       worst deviation 0.0000 dB at 8000 Hz
+[PASS] T1b Band isolation: 100 Hz tone leaks <-40 dB into mid and <-80 dB into high
+       mid -55.9 dB, high -154.6 dB relative to low
+[PASS] T2a Static compression curve (thr -20 dB, 4:1, level -8 dB -> -9 dB gain)
+       measured -8.33 dB (crossover leakage tolerance 0.7 dB)
+[PASS] T2b Other bands stay idle
+       low GR 0.000 dB, high GR 0.000 dB
+[PASS] T2c Signal below threshold is untouched
+       -0.0000 dB
+[PASS] T2d Makeup gain applies to its band
+       2.926 dB (expected ~+3, mid band only)
+[PASS] T2e 100 Hz tone only triggers the low band
+       GR low 10.21 / mid 0.000 / high 0.000 dB
+[PASS] T2f Stereo-linked detection preserves L/R balance
+       L/R ratio 20.000 dB before, 20.000 dB after (GR 19.7 dB)
+[PASS] T2g Attack/release time constants (set 20 ms / 200 ms)
+       measured attack 20 ms, release 211 ms
+[PASS] T2h Attack/release time constants (set 5 ms / 80 ms)
+       measured attack 5 ms, release 91 ms
+[PASS] T2i Multiband output is bit-identical for block sizes 1, 13, 128, 512, 4096
+       max difference 0
+[PASS] T2j Switching a heavily-compressing band off is click-free
+       max step 0.0924 <= 0.1111
+[PASS] T3a Dynamic EQ is transparent below threshold
+       0.0000 dB
+[PASS] T3b Cut: -10 dB tone, thr -30 dB, 4:1 -> -15 dB gain at band centre
+       measured -14.95 dB
+[PASS] T3c Range limit caps the cut at 6 dB
+       measured -6.00 dB
+[PASS] T3d Selective: a loud tone 3 octaves away does not trigger the band
+       100 Hz tone at -10 dB changed by 0.000 dB
+[PASS] T3e Boost mode lifts the band above threshold (capped at +6 dB)
+       measured +6.00 dB
+[PASS] T3f Dynamic EQ attack/release (set 20 ms / 200 ms)
+       measured 20 ms / 211 ms (final cut 17.9 dB)
+[PASS] T3g Fast-attack engagement is click-free
+       max step 0.0522 <= 0.0681
+[PASS] T3h Dynamic EQ is bit-identical across block sizes
+       max difference 0
+[PASS] T3i Dynamic EQ fuzz: 800 random parameter sets, never NaN/Inf
+       all outputs finite
+[PASS] T4a Width 100% / 0 dB is transparent
+       max error 0
+[PASS] T4b Mono compatibility: L+R is unchanged for width 0/50/150/200% and with bass-mono on
+       max mono-sum difference 5.96e-08
+[PASS] T4c Width 0% collapses to true mono (L == R)
+       max |L-R| 0
+[PASS] T4d Stereo correlation falls monotonically with width
+       width 0%: 1.000, 100%: -0.002, 150%: -0.386
+[PASS] T4e Bass-mono: 60 Hz side content cut >23 dB (LR4 @120 Hz), 2 kHz side untouched
+       60 Hz: 0.00 dB off -> -24.61 dB on; 2 kHz on: -0.000 dB
+[PASS] T4f Width 100% -> 200% change is smoothed
+       max step 0.0522
+[PASS] T5 CPU: 2 dynamic EQ bands + 3-band compressor + stereo (stereo, 48 kHz)
+       0.74% of one core (135x realtime) on the build sandbox, -O2
+
+==== Stage 2: 29 passed, 0 failed ====

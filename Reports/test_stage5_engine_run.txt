@@ -1,0 +1,28 @@
+CLEANMIX PRO - Engine / mapping tests
+
+[PASS] T1 Every one of the 79 PRO parameters measurably changes the audio
+       smallest effect: harsh_rel = 0.0017 RMS (signal RMS ~0.3)
+[PASS] T2a Default PRO settings are fully transparent
+       max sample error 0
+[PASS] T2b Process OFF returns the input bit-exactly, even with every module configured
+       max difference 0
+[PASS] T2c Output gain control is accurate
+       -6 dB set, -6.000 dB measured
+[PASS] T3a SIMPLE with strength 0% is transparent
+       max error 0
+[PASS] T3b Strength slider scales the amount of processing monotonically
+       total gain reduction: 0% -> 0.00, 40% -> 9.90, 70% -> 14.48, 100% -> 20.17 dB
+[PASS] T3c Vocal source never widens and uses an 80 Hz high-pass
+       width 100%, HPF 80 Hz
+[PASS] T3d Widening is capped at +25%
+       max width 125.0%
+[PASS] T3e All six SIMPLE module switches change the audio
+       0 of 6 inactive
+[PASS] T4 All 7 presets: finite, audibly active, loudness within +/-1.5 dB of the input (auto-gain)
+       Clean Trap Beat: level +0.47 dB, change 0.270;  Melodic Rap: level +0.51 dB, change 0.267;  Vocal Clarity: level -0.00 dB, change 0.247;  Dark Atmospheric: level +0.58 dB, change 0.269;  Punchy Drums: level +0.50 dB, change 0.270;  Clean Bass: level +0.00 dB, change 0.269;  Gentle Master: level -0.01 dB, change 0.259;  
+[PASS] T5 Fuzz: 500 completely random full-parameter sets (all 79 controls) never produce NaN/Inf
+       500 x 4096 samples, peak seen 64.8
+[PASS] T6 CPU: whole chain, every SIMPLE module at 100%
+       1.18% of one core (85x realtime) on the build sandbox, -O2
+
+==== Engine: 12 passed, 0 failed ====

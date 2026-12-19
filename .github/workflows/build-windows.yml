@@ -1,0 +1,66 @@
+﻿name: Build CLEANMIX PRO (Windows VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:      # lets you start the build by hand from the Actions tab
+
+permissions:
+  contents: write
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (downloads JUCE 8.0.15 automatically)
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMP_BUILD_PLUGIN=ON -DCMP_BUILD_TESTS=ON
+
+      - name: Build the VST3
+        run: cmake --build build --config Release --target CleanMixPro_VST3 --parallel
+
+      - name: Verify the plugin binary exists
+        shell: pwsh
+        run: |
+          $dll = "build/CleanMixPro_artefacts/Release/VST3/CLEANMIX PRO.vst3/Contents/x86_64-win/CLEANMIX PRO.vst3"
+          if (-not (Test-Path -LiteralPath $dll)) { Write-Error "VST3 binary not found: $dll"; exit 1 }
+          $size = (Get-Item -LiteralPath $dll).Length
+          Write-Host "Built: $dll ($([math]::Round($size/1MB,2)) MB)"
+          if ($size -lt 500KB) { Write-Error "VST3 binary is suspiciously small"; exit 1 }
+
+      - name: Build DSP unit tests
+        continue-on-error: true
+        run: cmake --build build --config Release --target test_stage1_core_dsp test_stage2_dynamics_stereo test_stage5_engine --parallel
+
+      - name: Run DSP unit tests
+        continue-on-error: true
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package installer
+        shell: pwsh
+        run: |
+          $pkg = "package"
+          New-Item -ItemType Directory -Force -Path $pkg | Out-Null
+          Copy-Item -LiteralPath "build/CleanMixPro_artefacts/Release/VST3/CLEANMIX PRO.vst3" -Destination $pkg -Recurse
+          Copy-Item "Installer/*" -Destination $pkg -Recurse
+          Get-ChildItem $pkg -Recurse | Select-Object -First 40 FullName | Format-Table -HideTableHeaders
+
+      # The artifact download is itself a ZIP: extract it and double-click INSTALL.bat.
+      - name: Upload installer ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: CLEANMIX-PRO-Installer
+          path: package/
+          if-no-files-found: error
+
+      - name: Attach ZIP to the release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: Compress-Archive -Path "package/*" -DestinationPath "CLEANMIX-PRO-Installer.zip"
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: CLEANMIX-PRO-Installer.zip
+

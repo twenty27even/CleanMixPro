@@ -1,0 +1,140 @@
+=== T1 fresh install
+
+  ==============================
+    CLEANMIX PRO  -  Installer  
+  ==============================
+
+[..] Looking for CLEANMIX PRO.vst3 next to the installer...
+[OK] Found plugin (version unknown, 0.29 MB)
+[..] Target folder: /tmp/inst/VST3
+[OK] Created the VST3 folder.
+[..] No previous version found - fresh install.
+[OK] Your presets and settings folder is preserved: /tmp/inst/appdata/CLEANMIX PRO
+[..] Installing...
+[..] Verifying the installation...
+[OK] Installed and verified: /tmp/inst/VST3/CLEANMIX PRO.vst3
+
+  SUCCESS - CLEANMIX PRO is installed.
+
+  Next steps in FL Studio:
+   1. Open FL Studio.
+   2. Options > Manage plugins > click "Find installed plugins" (rescan).
+      (check that C:\Program Files\Common Files\VST3 is in the plugin search paths)
+   3. In a Mixer insert slot: click a slot > choose "CLEANMIX PRO" (it is an effect).
+      Or: Plugin database > Installed > Effects > VST3 > CLEANMIX PRO.
+
+exit=0
+binary identical to source
+=== T2 upgrade over existing version (new binary)
+
+  ==============================
+    CLEANMIX PRO  -  Installer  
+  ==============================
+
+[..] Looking for CLEANMIX PRO.vst3 next to the installer...
+[OK] Found plugin (version unknown, 0.31 MB)
+[..] Target folder: /tmp/inst/VST3
+[OK] VST3 folder exists.
+[!!] An existing installation was found (version unknown). It will be replaced by version unknown.
+[OK] Backed up the old version to: /tmp/inst/backup/20261219-124753
+[OK] Your presets and settings folder is preserved: /tmp/inst/appdata/CLEANMIX PRO
+[..] Installing...
+[..] Verifying the installation...
+[OK] Installed and verified: /tmp/inst/VST3/CLEANMIX PRO.vst3
+
+  SUCCESS - CLEANMIX PRO is installed.
+
+  Next steps in FL Studio:
+   1. Open FL Studio.
+   2. Options > Manage plugins > click "Find installed plugins" (rescan).
+      (check that C:\Program Files\Common Files\VST3 is in the plugin search paths)
+   3. In a Mixer insert slot: click a slot > choose "CLEANMIX PRO" (it is an effect).
+      Or: Plugin database > Installed > Effects > VST3 > CLEANMIX PRO.
+
+exit=0
+new binary installed
+backups: 1; backed-up old binary size: 300000 (old was 300000)
+user preset still there: my preset
+leftover .new/.old: 0
+=== T3 plugin missing from ZIP
+
+  ==============================
+    CLEANMIX PRO  -  Installer  
+  ==============================
+
+[..] Looking for CLEANMIX PRO.vst3 next to the installer...
+
+[XX] CLEANMIX PRO.vst3 was not found in '/tmp/inst/empty'. Extract the WHOLE ZIP first (do not run the installer from inside the ZIP) and keep the .vst3 folder next to INSTALL.bat.
+
+exit=1
+=== T4 damaged (tiny) binary
+
+  ==============================
+    CLEANMIX PRO  -  Installer  
+  ==============================
+
+[..] Looking for CLEANMIX PRO.vst3 next to the installer...
+
+[XX] The plugin binary is only 5000 bytes - the download is damaged. Download the ZIP again.
+
+exit=1
+installed version untouched after failed runs: 320000
+=== T5 uninstall, keep user data
+
+  CLEANMIX PRO  -  Uninstaller
+
+[..] Removing /tmp/inst/VST3/CLEANMIX PRO.vst3
+[OK] CLEANMIX PRO was removed.
+[OK] Your settings were kept: /tmp/inst/appdata/CLEANMIX PRO
+
+  In FL Studio: Options > Manage plugins > "Find installed plugins" to refresh the list.
+
+exit=0
+plugin gone: yes; user preset kept: yes
+=== T6 uninstall when not installed
+
+  CLEANMIX PRO  -  Uninstaller
+
+[!!] CLEANMIX PRO is not installed in /tmp/inst/VST3 - nothing to remove.
+[OK] Your settings were kept: /tmp/inst/appdata/CLEANMIX PRO
+
+  In FL Studio: Options > Manage plugins > "Find installed plugins" to refresh the list.
+
+exit=0
+=== T7 uninstall + remove user data
+
+  ==============================
+    CLEANMIX PRO  -  Installer  
+  ==============================
+
+[..] Looking for CLEANMIX PRO.vst3 next to the installer...
+[OK] Found plugin (version unknown, 0.31 MB)
+[..] Target folder: /tmp/inst/VST3
+[OK] VST3 folder exists.
+[..] No previous version found - fresh install.
+[OK] Your presets and settings folder is preserved: /tmp/inst/appdata/CLEANMIX PRO
+[..] Installing...
+[..] Verifying the installation...
+[OK] Installed and verified: /tmp/inst/VST3/CLEANMIX PRO.vst3
+
+  SUCCESS - CLEANMIX PRO is installed.
+
+  Next steps in FL Studio:
+   1. Open FL Studio.
+   2. Options > Manage plugins > click "Find installed plugins" (rescan).
+      (check that C:\Program Files\Common Files\VST3 is in the plugin search paths)
+   3. In a Mixer insert slot: click a slot > choose "CLEANMIX PRO" (it is an effect).
+      Or: Plugin database > Installed > Effects > VST3 > CLEANMIX PRO.
+
+exit=0
+
+  CLEANMIX PRO  -  Uninstaller
+
+[..] Removing /tmp/inst/VST3/CLEANMIX PRO.vst3
+[OK] CLEANMIX PRO was removed.
+[OK] Deleted your settings folder: /tmp/inst/appdata/CLEANMIX PRO
+
+  In FL Studio: Options > Manage plugins > "Find installed plugins" to refresh the list.
+
+exit=0
+user data folder removed: yes

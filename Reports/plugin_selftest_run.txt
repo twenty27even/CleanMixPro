@@ -1,0 +1,22 @@
+[PASS] S1 Plugin exposes its parameters to the host for automation
+       98 automatable parameters (PRO 79 + SIMPLE + global)
+[PASS] S2a Default SIMPLE mode processes the audio (finite, audible change)
+       0.1908 RMS change vs. input
+[PASS] S2b Every SIMPLE and global control changes the audio
+       17 controls checked
+[PASS] S2c Switching to PRO mode (neutral defaults) changes the processing
+       SIMPLE and PRO produce different audio, as expected
+[PASS] S3 Every PRO control, driven through the real host parameters, changes the audio
+       79 of 79 controls verified (weakest effect 0.0017 RMS)
+[PASS] S4 Plugin state saves and restores exactly (all parameters, randomised)
+       98 parameters, 4291 bytes, 0 mismatches 
+[PASS] S4b Restored plugin produces bit-identical audio
+       difference 0
+[PASS] S5a A/B comparison keeps two independent settings
+       A=20 %, B=90 % recalled correctly
+[PASS] S5b All 7 presets load into SIMPLE and seed PRO
+       Clean Trap Beat ok; Melodic Rap ok; Vocal Clarity ok; Dark Atmospheric ok; Punchy Drums ok; Clean Bass ok; Gentle Master ok; 
+[PASS] S6 Editor opens and renders in SIMPLE/PRO, Russian/English
+       6 screenshots written to Reports/screenshots/ (inspected visually below)
+
+==== Plugin self-test: 10 passed, 0 failed ====

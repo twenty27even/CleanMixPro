@@ -1,0 +1,52 @@
+CLEANMIX PRO - Stage 1: Core DSP tests
+
+[PASS] T1a Peak/shelf gains hit the requested dB
+       peak+6 err 0.0000, peak-9 err 0.0000, lowshelf DC err 0.0000, highshelf top err 0.0000 dB
+[PASS] T1b HP/LP are -3.01 dB at cutoff (Butterworth)
+       HP -3.0103 dB, LP -3.0103 dB
+[PASS] T1c Notch is deep at centre
+       -263.6 dB
+[PASS] T2 HPF/LPF 12/24/36/48 dB/oct match the exact digital Butterworth law
+       worst deviation 0.00000 dB (all slopes, 9 frequencies, down to -120 dB), -3 dB point error 0.00000 dB
+[PASS] T3a Measured audio response == analytic response (HPF+5 bands+LPF, 12 frequencies)
+       worst error 0.0000 dB at 16000 Hz
+[PASS] T3b Left/right identical for identical input
+       max L-R difference 0
+[PASS] T3c No crosstalk between channels
+       right-channel peak 0
+[PASS] T4 Flat EQ (all bands 0 dB) is transparent
+       max sample error 0 (float resolution ~6e-8)
+[PASS] T5a +12 dB gain jump produces no click
+       max sample step 0.0653 <= sine slope bound 0.2736; final level 0.00 dB
+[PASS] T5b Click metric is sensitive (abrupt x4 gain switch is detected)
+       abrupt switch step 1.5043 > bound 0.2736
+[PASS] T5c Violent freq/gain jumps stay bounded on noise
+       peak 0.508 (input peak 0.25)
+[PASS] T6a Control: without flushing, a decaying IIR tail DOES enter the denormal range
+       224016 denormal samples (proves the test can detect them)
+[PASS] T6b With flushing, zero denormal samples
+       0 denormal samples
+[PASS] T6c Full chain: impulse tail through 100 Hz LPF/20 Hz HPF has no denormal output samples
+       0 denormal samples over 400000
+[PASS] T7a Control: this EQ setting raises loudness without compensation
+       +4.11 dB
+[PASS] T7b Gain compensation restores loudness within +/-0.5 dB
+       residual 0.004 dB (applied -4.11 dB)
+[PASS] T7c Steady tone: compensation is stable (no pumping)
+       level ripple 0.0000 dB, mean error 0.000 dB
+[PASS] T7d Correction clamps at -6 dB; silence is passed cleanly and gain is held
+       gain -6.000 dB before silence, -6.000 after
+[PASS] T8a Bypass toggle is click-free
+       max step 0.1175 <= 0.1237
+[PASS] T8b Fade lasts ~15 ms and ends bit-exact dry
+       settled after 719 samples (15.0 ms), tail error 0
+[PASS] T8c Click metric is sensitive (hard switch detected)
+       hard switch step 0.5923 > 0.1237
+[PASS] T9 Fuzz: 1500 random parameter sets (freq 5-30k Hz, Q 0.05-30, +/-30 dB, all types) never produce NaN/Inf
+       815992 samples processed, peak magnitude 423.4
+[PASS] T10 Output is bit-identical for host block sizes 1, 7, 64, 333, 512, 4096
+       max difference 0
+[PASS] T11 CPU: worst-case EQ (8 bands + 48 dB/oct HPF & LPF, stereo, 48 kHz)
+       0.43% of one core (232x realtime) on the build sandbox, -O2
+
+==== Stage 1: 24 passed, 0 failed ====

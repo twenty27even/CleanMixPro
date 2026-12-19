@@ -1,0 +1,11 @@
+add_library(cmp_testutil INTERFACE)
+target_include_directories(cmp_testutil INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(cmp_testutil INTERFACE cmp_dsp)
+
+file(GLOB CMP_TEST_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/test_stage*.cpp)
+foreach(src ${CMP_TEST_SOURCES})
+  get_filename_component(name ${src} NAME_WE)
+  add_executable(${name} ${src})
+  target_link_libraries(${name} PRIVATE cmp_testutil)
+  add_test(NAME ${name} COMMAND ${name})
+endforeach()
